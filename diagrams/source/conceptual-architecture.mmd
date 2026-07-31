@@ -1,0 +1,46 @@
+---
+config:
+  layout: elk
+  theme: mc
+---
+graph TB
+    subgraph SharedServices["Shared Services VPC"]
+        SharedPurpose["Centralized Operational Services"]
+
+        Logging["Centralized Logging"]
+        Monitoring["Monitoring Services"]
+        DNS["DNS Services"]
+        Management["Management Services"]
+
+        SharedPurpose --> Logging
+        SharedPurpose --> Monitoring
+        SharedPurpose --> DNS
+        SharedPurpose --> Management
+    end
+
+    subgraph PatientPlatform["Patient Platform VPC"]
+        PlatformPurpose["Patient-Facing Application Environment"]
+
+        PublicEndpoint["Public Web Endpoint"]
+        AppWorkloads["Private Application Workloads"]
+        BusinessServices["Patient Platform Services"]
+
+        PlatformPurpose --> PublicEndpoint
+        PlatformPurpose --> AppWorkloads
+        PlatformPurpose --> BusinessServices
+    end
+
+    SharedServices <-->|"Private Connectivity Through VPC Peering"| PatientPlatform
+
+    classDef sharedVpc stroke:#818cf8,fill:#eef2ff
+    classDef patientVpc stroke:#2dd4bf,fill:#f0fdfa
+    classDef sharedService stroke:#6366f1,fill:#f5f3ff
+    classDef patientService stroke:#0f766e,fill:#f0fdfa
+    classDef purpose stroke:#64748b,fill:#f8fafc
+
+    class SharedServices sharedVpc
+    class PatientPlatform patientVpc
+
+    class Logging,Monitoring,DNS,Management sharedService
+    class PublicEndpoint,AppWorkloads,BusinessServices patientService
+    class SharedPurpose,PlatformPurpose purpose

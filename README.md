@@ -7,7 +7,7 @@ This project is part of Cloud Architect Lab.
 It documents the design, implementation, validation, and lessons learned from a cloud architecture case study.
 
 ## Objectives
-
+<!-- should we update the objective to include that the case study is VPC Peering, NAT Gateway, etc? -->
 - Design a clear cloud architecture
 - Implement the environment using Infrastructure as Code
 - Document architecture decisions
@@ -39,7 +39,7 @@ Draft
 
 ## Author
 
-Rick P.
+R. P.
 
 ## Created
 
